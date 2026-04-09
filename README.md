@@ -100,7 +100,7 @@ Les heures sont de type 'hh:mm:ss'
 
 * Le montant de la contribution est un réel positif non nul
 
-* Une contribution peut inclure 0 ou plusieurs contreparties
+* Une contribution peut inclure 0 ou 1 contreparties
 
 ## Contrepartie
 
