@@ -144,8 +144,32 @@ Les heures sont de type 'hh:mm:ss'
 
 * Seul les contributeurs ayant contribué au projet peuvent évaluer le projet
 
-** Ajouter un tableau IA avec le rendu, si on a utilisé ou non et les prompts utilisés.**
-** Ajouter un autre tableau avec le pourcentage de travail effectué par personne pour chaque partie du travail ** 
+## Travaille_sur
+
+* La relation en N:M entre Projet et Membre nous amène à créer cette classe reliant ces 2 classes
+
+* La clé primaire sera composée des clés étrangères des classes Membre et Projet
+
+## Soutenu_par
+
+* La relation en N:M entre ONG et Projet Social nous amène à créer cette classe reliant ces 2 classes
+
+* La clé primaire sera composée des clés étrangères des classes ONG et Projet Social
 
 
+
+
+Utilisation de l'IA :
+
+| rendu  | oui/non | prompt |
+| ------ | ------  | -----  |
+|        |   non   |        |
+|        |         |        |
+
+Contribution des membres :
+
+| rendu  | Ibrahim | Karim  | Vivian |
+| ------ | ------  | -----  | -----  |
+|        |         |        |        |
+|        |         |        |        |
 
