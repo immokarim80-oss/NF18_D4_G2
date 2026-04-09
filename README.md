@@ -9,8 +9,9 @@ Exemple: La classe énumeration membre_role et la classe role
 
 (L'intérêt d'avoir fait une classe d'énumeration avec (chef de projet, développeur, designer, community manager) est de ne pas permettre d'autres rôles)
 
-Les dates sont de type 'YYYY-MM-DD'
-Les heures sont de type 'hh:mm:ss'
+Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
+
+---
 
 ## Projet
 
@@ -100,13 +101,15 @@ Les heures sont de type 'hh:mm:ss'
 
 * Le montant de la contribution est un réel positif non nul
 
-* Une contribution peut inclure 0 ou 1 contreparties
+* Une contribution peut inclure 0 ou 1 contrepartie
 
 ## Contrepartie
 
 * Contrepartie est une classe abstraite
 
 * Une contrepartie est obligatoirement soit une contrepartie numérique ou une contrepartie physique. Ce sont ses classes filles
+
+* Une contrepartie peut être demandée dans 0 ou plusieurs contributions
 
 ## Contrepartie numérique
 
@@ -157,19 +160,21 @@ Les heures sont de type 'hh:mm:ss'
 * La clé primaire sera composée des clés étrangères des classes ONG et Projet Social
 
 
-
+---
 
 Utilisation de l'IA :
 
 | rendu  | oui/non | prompt |
 | ------ | ------  | -----  |
-|        |   non   |        |
-|        |         |        |
+| README |   non   |        |
+|   UML  |   non   |        |
 
 Contribution des membres :
 
 | rendu  | Ibrahim | Karim  | Vivian |
 | ------ | ------  | -----  | -----  |
-|        |         |        |        |
-|        |         |        |        |
+| README |         |        |        |
+|   UML  |         |        |        |
+
+# Pourcentage du projet: 29%
 
