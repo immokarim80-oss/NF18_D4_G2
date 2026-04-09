@@ -15,15 +15,15 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 ## Projet
 
-* Projet est une classe abstraite
+* On considère que le titre est une clé primaire car chaque projet à un titre différent
 
-* L'objectif financier est exprimé en euros (réel positif)
+* Un projet est obligatoirement soit un projet Technologique, un projet Artistique ou un projet Social. Ce sont ses classes filles. Projet est donc une classe abstraite
+
+* L'objectif financier est un éel positif exprimé en euros
 
 * L'incubateur partenaire est optionnel, un projet peut avoir 0 ou 1 incubateur partenaire
 
-* un incubateur peut être partenaire de 1 à plusieurs projets
-
-* Un projet est obligatoirement soit un projet Technologique, un projet Artistique ou un projet Social. Ce sont ses classes filles
+* Un incubateur peut être partenaire de 1 à plusieurs projets
 
 * Un projet est porté par 1 ou plusieurs membres d'équipe
 
@@ -105,9 +105,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 ## Contrepartie
 
-* Contrepartie est une classe abstraite
-
-* Une contrepartie est obligatoirement soit une contrepartie numérique ou une contrepartie physique. Ce sont ses classes filles
+* Une contrepartie est obligatoirement soit une contrepartie numérique ou une contrepartie physique. Ce sont ses classes filles. Contrepartie est donc une classe abstraite
 
 * Une contrepartie peut être demandée dans 0 ou plusieurs contributions
 
@@ -131,6 +129,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 ## Transporteur
 
+* On considère que le nom du transporteur est une clé primaire car les entreprises de livraison ont des noms différents
+
 * Le délai de livraison moyen est un entier positif
 
 * Le délai de livraison moyen est en jours
@@ -144,6 +144,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 * La note de l'évaluation est un entier entre 1 et 5
 
 * On n'autorise qu'un seul avis par utilisateur pour un projet donné. La clé primaire de Evaluation est donc composée des clés étrangères des classes Projet et Contributeur
+
+* L'avis textuel est représenté par l'attribut Description
 
 * Seul les contributeurs ayant contribué au projet peuvent évaluer le projet
 
