@@ -19,7 +19,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Un projet est obligatoirement soit un projet Technologique, un projet Artistique ou un projet Social. Ce sont ses classes filles. Projet est donc une classe abstraite
 
-* L'objectif financier est un éel positif exprimé en euros
+* L'objectif financier est un réel positif exprimé en euros
 
 * L'incubateur partenaire est optionnel, un projet peut avoir 0 ou 1 incubateur partenaire
 
@@ -45,7 +45,9 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * La valeur est une parmi {chef de projet, développeur, designer, community manager}
 
-## Incubateur
+## Incubateur_partenaire
+
+* L'année de création d'un Incubateur_partenaire est de type int et non de type Date
 
 * L'année de création d'un incubateur ne doit pas être dans le futur par rapport à la date actuelle
 
@@ -83,7 +85,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * L'adresse mail du contributeur est également unique. Il s'agit d'une clé candidate
 
-* La date de naisasnce du contributeur doit être dans le passé par rapport à la date actuelle
+* La date de naissance du contributeur doit être dans le passé par rapport à la date actuelle
 
 * Un contributeur peut contribuer à 0 ou plusieurs projets
 
@@ -115,7 +117,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * La taille du fichier est un réel positif
 
-* La taille du fichier est en moins
+* La taille du fichier est en Mo
 
 ## Contrepartie physique
 
@@ -147,7 +149,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * L'avis textuel est représenté par l'attribut Description
 
-* Seul les contributeurs ayant contribué au projet peuvent évaluer le projet
+* Seuls les contributeurs ayant contribué au projet peuvent évaluer le projet
 
 ## Travaille_sur
 
