@@ -103,6 +103,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * La clé primaire de Contribution ne doit pas contenir seulement les clés étrangères de Contributeur et Projet car on peut contribuer plusieurs fois au même projet. C'est pour cela que la date est une clé locale.
 
+* L'attribut date est de type Datetime pour pouvoir distinguer deux contributions faites le même jour par le même contributeur sur le même projet
+
 * Le montant de la contribution est un réel positif non nul
 
 * Une contribution peut inclure 0 ou 1 contrepartie
