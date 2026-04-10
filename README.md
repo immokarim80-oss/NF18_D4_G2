@@ -5,9 +5,9 @@ Tous les Attributs sont NON NULL par défaut
 
 On essaye d'avoir le moins de répétitions de noms d'attributs entre les classes.
 
-Exemple: La classe énumeration membre_role et la classe role 
+Exemple: La classe d'énumeration membre_role et la classe role 
 
-(L'intérêt d'avoir fait une classe d'énumeration avec (chef de projet, développeur, designer, community manager) est de ne pas permettre d'autres rôles)
+(L'intérêt d'avoir fait une classe d'énumeration avec (chef de projet, développeur, designer, community manager) est d'interdire d'autres éventuels rôles)
 
 Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
@@ -71,11 +71,11 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * La clé primaire de Projet Social doit également être une clé primaire dans la classe Projet
 
-* Un Projet Social est obligatoirement soutenu par une ONG, et peut être soutenu par plusieurs
+* Un Projet Social peut-être soutenu par une ONG (ou plusieurs), donc c'est une possibilité et non une obligation
 
 ## ONG
 
-* Le numéro d'enregistrement unique de l'ONG est unique, elle est la clé primaire de la classe
+* Le numéro d'enregistrement de l'ONG est unique, elle est la clé primaire de la classe
 
 * Une ONG soutient 0 à plusieurs Projets Sociaux
 
@@ -93,13 +93,15 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Un contributeur peut évaluer 0 à plusieurs projets
 
+* Les aides financières des contributeurs pour un projet précis se retrouvent depuis la classe Contribution. Il n'y a pas de lien direct pour signifier les dons entre Projet et Contributeur.
+
 ## Contribution
 
 * La relation en N:M entre Projet et Contributeur nous amène à créer cette classe reliant ces 2 classes
 
 * La date de la contribution doit être dans le passé par rapport à la date actuelle
 
-* La clé primaire de Contribution ne doit pas contenir seulement les clés étrangères de Contributeur et Projet car on peut contribuer plusieurs fois au même projet
+* La clé primaire de Contribution ne doit pas contenir seulement les clés étrangères de Contributeur et Projet car on peut contribuer plusieurs fois au même projet. C'est pour cela que la date est une clé locale.
 
 * Le montant de la contribution est un réel positif non nul
 
