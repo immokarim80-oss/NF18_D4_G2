@@ -136,3 +136,4 @@ note as N1
 Tous les attributs sont 
 NOT NULL par défaut
 end note
+@enduml
