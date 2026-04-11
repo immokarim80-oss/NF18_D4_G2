@@ -1,0 +1,138 @@
+@startuml
+abstract class Projet {
+    -titre: String {key};
+    -description: String;
+    -objectif_financier: Decimal;
+    -date_lancement: Date;
+}
+
+class Membre {
+    -role:Membre_role;
+    -nom: String;
+    -prenom: String;
+    -pays: String;
+    -date_naissance: Date;
+}
+
+class Incubateur_partenaire {
+    -nom: String;
+    -annee_creation: Int; 
+    -budget: Decimal;
+}
+
+class Technologique {
+    -type_innovation: String;
+}
+
+class Artistique {
+    -medium_principal: String;
+}
+
+class Social {
+    -region_cible: String;
+}
+
+class ONG {
+    -numero: String {key};
+    -nom: String;
+    -pays: String;
+}
+
+class Contributeur {
+    -pseudo: String {key};
+    -mail: String;
+    -nom: String;
+    -date_naissance: Date;
+}
+
+class Contribution {
+    -date: Datetime {local key};
+    -montant: Decimal;
+}
+
+
+class Numerique {
+    -format: String;
+    -taille: Decimal;
+}
+
+class Physique {
+    -poids: Decimal;
+    -frais: Decimal;
+}
+
+class Transporteur {
+    -nom: String {key};
+    -delai: Int;
+}
+
+class Evaluation {
+    -description: String;
+    -note: Int;
+    -date: Date
+
+}
+
+abstract class Contrepartie {
+
+}
+
+
+
+
+enum Membre_role{
+    -chef_projet;
+    -developpeur;
+    -designer;
+    -community_manager;
+}
+Projet "1..*" - "0..*" Contributeur 
+(Projet,Contributeur) .. Evaluation 
+Projet "1..*" -- "1..*" Membre : travaille sur <
+Projet "1..*" -- "0..1" Incubateur_partenaire : aide sur <
+Social "0..*" -- "0..*" ONG : soutient <
+Contributeur "1..1" -- "1..*" Contribution : fait >
+Projet "1..1" -- "1..*" Contribution : est donnee a <
+Contrepartie"0..1" -- "0..*" Contribution : inclut <
+Physique "1..*" -- "1..1" Transporteur : expedie <
+Projet<|-- Technologique
+Projet<|-- Artistique
+Projet<|-- Social
+Contrepartie<|-- Numerique
+Contrepartie<|-- Physique
+
+note top of Projet
+{objectif_financier > 0;
+objectif_financier en euros}
+end note
+note top of Incubateur_partenaire
+{budget > 0}
+end note
+note bottom of Contribution
+{montant > 0}
+end note
+note bottom of Evaluation
+Le contributeur doit avoir financé au moins une 
+fois un projet pour pouvoir donner une note;
+Le contributeur ne peut donner qu'un
+seul avis (attribut description) par projet
+{note >= 1; note <=5}
+end note
+note top of Physique
+{frais >= 0}
+end note
+note bottom of Numerique
+{taille > 0;
+taille en Mo}
+end note
+note bottom of Transporteur
+{delai en jours}
+end note
+note top of Contributeur
+{mail est clé candidate
+(UNIQUE NOT NULL)}
+end note
+note as N1
+Tous les attributs sont 
+NOT NULL par défaut
+end note
