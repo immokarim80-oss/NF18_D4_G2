@@ -53,6 +53,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Le budget d'accompagnement d'un incubateur est un réel positif
 
+* On considère qu'il n'y a pas d'incubateur partenaire créer avant 1800
+
 ## Projet Technologique
 
 * Classe fille de la classe Projet
@@ -181,8 +183,8 @@ Contribution des membres :
 
 | rendu  | Ibrahim | Karim  | Vivian |
 | ------ | ------  | -----  | -----  |
-| README |         |        |        |
-|   UML  |         |        |        |
+| README |   98%   |    2%  |    0%  |
+|   UML  |    2%   |   50%  |   48%  |
 
 # Pourcentage du projet: 29%
 
