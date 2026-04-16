@@ -1,0 +1,10 @@
+Projet(#titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire(nom)) avec {objectif_financier>0)
+Artistique(#titre=>Projet,medium_principal:str)
+Technologique(#titre=>Projet, type_innovation:str)
+Social(#titre=>Projet, region_cible:str)
+ONG(#numero:str,nom:str,pays:str)
+ONGSoutientProjetSocial(#numero=>ONG, #titre=>Social)
+Contributeur(#pseudo:str, nom:str, date_naisance:date, mail:str) avec {mail UNIQUE NOT NULL}
+Membre(#nom:str, #prenom:str, #date_naissance:date, pays:str) avec {(nom,prenom,date_naissance) une clé composé}
+Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget>0; annee_creation>1800}
+Evaluation(#titre=>Projet, #pseudo=>Contributeur, description:str, note:int, date:date) avec {note>=1 AND note<=5}
