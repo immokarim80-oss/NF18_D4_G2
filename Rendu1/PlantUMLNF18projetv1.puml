@@ -106,7 +106,7 @@ note top of Projet
 objectif_financier en euros}
 end note
 note top of Incubateur_partenaire
-{budget > 0}
+{budget > 0; annee_creation>1800 }
 end note
 note bottom of Contribution
 {montant > 0}
@@ -119,14 +119,16 @@ seul avis (attribut description) par projet
 {note >= 1; note <=5}
 end note
 note top of Physique
-{frais >= 0}
+{frais >= 0;
+poids>0}
 end note
 note bottom of Numerique
 {taille > 0;
 taille en Mo}
 end note
 note bottom of Transporteur
-{delai en jours}
+{delai >=0; 
+delai en jours}
 end note
 note top of Contributeur
 {mail est clé candidate
