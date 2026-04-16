@@ -31,6 +31,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Un projet peut être évalué par 0 ou plusieurs contributeurs
 
+* Pour limiter le nombre de contraintes, on a choisi une modélisation par référence au lieu de classe mère à cause de l'association N:M entre Social et ONG
+
 ## Membre
 
 * Chaque membre d'un projet à obligatoirement un rôle unique parmi {chef de projet, développeur, designer, community manager} dans un projet, mais peut avoir des rôles différents selon le projet
@@ -119,6 +121,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Une contrepartie peut être demandée dans 0 ou plusieurs contributions
 
+* On représente Contrepartie par ses classes filles dans le relationnel car c'est une classe Abstract et que l'héritage est exclusif
+
 ## Contrepartie numérique
 
 * Classe fille de la classe Contrepartie
@@ -174,6 +178,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 ## Personne
 
 * On ajoute la classe mère Personne pour éviter la redondance avec les attributs de Membre et Contributeur
+
+* On représente Personne par ses classes filles dans le relationnel car c'est une classe Abstract et que l'héritage est exclusif
 
 ## Role
 
