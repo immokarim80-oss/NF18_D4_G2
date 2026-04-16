@@ -123,6 +123,8 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * On représente Contrepartie par référence dans le relationnel car il y a une relation entre Contribution et Contrepartie qui complexifie la référence par classe fille
 
+* On utilise une clé artificielle car la classe Contrepartie ne possède aucun attribut propre.
+ 
 ## Contrepartie numérique
 
 * Classe fille de la classe Contrepartie
