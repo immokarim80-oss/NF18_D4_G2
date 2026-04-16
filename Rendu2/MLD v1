@@ -1,3 +1,5 @@
+Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget>0; annee_creation>1800}
+
 Projet(#titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire) avec {objectif_financier>0; objectif_financier en euros)
 
 Artistique(#titreProjet=>Projet, medium_principal: str)
@@ -14,11 +16,11 @@ Contributeur(#pseudo:str, nom:str, date_naisance:date, mail:str) avec {mail UNIQ
 
 Membre(#nom:str, #prenom:str, #date_naissance:date, pays:str) avec {(nom,prenom,date_naissance) une clé composé}
 
-Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget>0; annee_creation>1800}
-
 Evaluation(#titre=>Projet, #pseudo=>Contributeur, description:str, note:int, date:date) avec {note>=1 AND note<=5}
-//
+
 Contrepartie(#idContrepartie: int)
+
+Transporteur(#nom: str, delai: int) avec {delai>=0 et delai en jours}
 
 Physique(#idContrePhy=>Contrepartie, poids: decimal, frais: decimal, nom_Transporteur=>Transporteur) avec {poids>0 et frais>=0}
 
