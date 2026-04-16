@@ -33,7 +33,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 ## Membre
 
-* Chaque membre d'un projet à obligatoirement un rôle unique parmi {chef de projet, développeur, designer, community manager}
+* Chaque membre d'un projet à obligatoirement un rôle unique parmi {chef de projet, développeur, designer, community manager} dans un projet, mais peut avoir des rôles différents selon le projet
 
 * La date de naissance d'un membre doit être dans le passé par rapport à la date actuelle
 
@@ -99,7 +99,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 ## Contribution
 
-* La relation en N:M entre Projet et Contributeur nous amène à créer cette classe reliant ces 2 classes
+* La relation en N:M entre Projet et Contributeur nous amène à créer cette classe d'association reliant ces 2 classes
 
 * La date de la contribution doit être dans le passé par rapport à la date actuelle
 
@@ -111,9 +111,11 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Une contribution peut inclure 0 ou 1 contrepartie
 
+* Une contribution n'existe pas sans projet, on ajoute donc une composition de Contribution vers Projet
+
 ## Contrepartie
 
-* Une contrepartie est obligatoirement soit une contrepartie numérique ou une contrepartie physique. Ce sont ses classes filles. Contrepartie est donc une classe abstraite
+* Une contrepartie est obligatoirement soit une contrepartie numérique ou une contrepartie physique. Ce sont ses classes filles. Contrepartie est donc une classe abstraite. 
 
 * Une contrepartie peut être demandée dans 0 ou plusieurs contributions
 
@@ -169,6 +171,16 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * La clé primaire sera composée des clés étrangères des classes ONG et Projet Social
 
+## Personne
+
+* On ajoute la classe mère Personne pour éviter la redondance avec les attributs de Membre et Contributeur
+
+## Role
+
+* On crée la classe d'association Role entre Membre et Projet car un membre peut avoir différents rôles selon le projet
+
+* La clé primaire de Role est composée des clés primaires de Membre et Projet
+
 
 ---
 
@@ -178,6 +190,8 @@ Utilisation de l'IA :
 | ------ | ------  | -----  |
 | README |   non   |        |
 |   UML  |   non   |        |
+|Relationnel|   non   |        |
+
 
 Contribution des membres :
 
