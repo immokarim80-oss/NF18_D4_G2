@@ -121,7 +121,7 @@ Les dates sont de type 'YYYY-MM-DD' et les heures sont de type 'hh:mm:ss'
 
 * Une contrepartie peut être demandée dans 0 ou plusieurs contributions
 
-* On représente Contrepartie par ses classes filles dans le relationnel car c'est une classe Abstract et que l'héritage est exclusif
+* On représente Contrepartie par référence dans le relationnel car il y a une relation entre Contribution et Contrepartie qui complexifie la référence par classe fille
 
 ## Contrepartie numérique
 
