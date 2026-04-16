@@ -12,7 +12,7 @@ Social(#titreProjet=>Projet, region_cible:str)
 
 ONG(#numero:str,nom:str,pays:str)
 
-ONGSoutientProjetSocial(#numero=>ONG, #titre=>Social)
+ONGSoutientProjetSocial(#numero=>ONG, #titre=>Social) avec {(numero,titre) clé composé}
 
 Contributeur(#pseudo:str, nom:str, date_naisance:date, mail:str) avec {mail UNIQUE NOT NULL}
 
