@@ -145,7 +145,7 @@ note bottom of Contributeur
 (UNIQUE NOT NULL)}
 end note
 note bottom of Membre
-{(nom,prenom,date_naissance est une clé composée}
+{(nom,prenom,date_naissance) est une clé composée}
 end note
 note as N1
 Tous les attributs sont 
