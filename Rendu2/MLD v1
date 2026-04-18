@@ -2,7 +2,9 @@ Tous les attributs sont NOT NULL par défaut
 
 Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget>0; annee_creation>1800}
 
-Projet(#titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire) avec {objectif_financier>0; objectif_financier en euros)
+Projet(#titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire)
+avec {objectif_financier>0; objectif_financier en euros; incubateur_partenaire optionnel;
+Projection(Incubateur_partenaire,nom) ⊆ Projection(Projet, incubateur_partenaire))
 
 Artistique(#titreProjet=>Projet, medium_principal: str)
 
@@ -34,11 +36,24 @@ avec {montant>0; (pseudoContributeur, titreProjet, date) clé composé; date cl�
 Role(#titreProjet=>Projet, #nomMembre=>Membre(nom), #prenomMembre=>Membre(prenom), #dateNaissMembre=>Membre(date_naissance), nom: enum{'chef_projet','developpeur','designer','community_manager'}) 
 avec {(titreProjet, nomMembre, prenomMembre, dateNaissMembre) clé composé}
 
+* Contraites de l'héritage sur Projet par références:
+Intersection(Projection(Artistique,titreProjet),Projection(Social,titreProjet))={}
+Intersection(Projection(Artistique,titreProjet),Projection(Technologique,titreProjet))={}
+Intersection(Projection(Technologique,titreProjet),Projection(Social,titreProjet))={}
+La classe mère est abstract :
+Projection(Projet,titre)=Union(Projection(Artistique,titreProjet),Projection(Social,titreProjet),Projection(Technologique,titreProjet))
+
+* Contraites de à l'héritage sur Personne par classes filles :
+Aucune car il n'y a pas de clé commune aux deux filles.
+
+* Contraintes de l'héritage sur Contrepartie par réferences :
+Intersection(Projection(Numerique,idContreNum), Projection(Physique, idContrePhy))={}
+La classe mère est abstract :
+Projection(Contrepartie,idContrepartie)=Union(Projection(Numerique,idContreNum), Projection(Physique, idContrePhy))
 
 Contraintes supplémentaires :
 * Le contributeur doit avoir financé au moins une fois un projet pour pouvoir donner une note;
 * Le contributeur ne peut donner qu'un seul avis (attribut description) par projet
 * aussi les contraintes d'associations
-* aussi les contraintes d'héritages
 
 
