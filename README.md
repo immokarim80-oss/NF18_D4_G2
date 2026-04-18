@@ -198,7 +198,7 @@ Utilisation de l'IA :
 | ------ | ------  | -----  |
 | README |   non   |        |
 |   UML  |   non   |        |
-|Relationnel|   non   |        |
+|   MLD  |   non   |        |
 
 
 Contribution des membres :
@@ -207,6 +207,7 @@ Contribution des membres :
 | ------ | ------  | -----  | -----  |
 | README |   98%   |    2%  |    0%  |
 |   UML  |    2%   |   50%  |   48%  |
+|   MLD  |    %   |   %  |   %  |
 
-# Pourcentage du projet: 29%
+# Pourcentage du projet: 42%
 
