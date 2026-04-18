@@ -12,7 +12,7 @@ class Membre {
 }
 
 class Incubateur_partenaire {
-    -nom: String;
+    -nom: String {key};
     -annee_creation: Int; 
     -budget: Decimal;
 }
@@ -140,9 +140,12 @@ note bottom of Transporteur
 {delai >=0; 
 delai en jours}
 end note
-note top of Contributeur
+note bottom of Contributeur
 {mail est clé candidate
 (UNIQUE NOT NULL)}
+end note
+note bottom of Membre
+{(nom,prenom,date_naissance est une clé composée}
 end note
 note as N1
 Tous les attributs sont 
