@@ -48,7 +48,7 @@ Intersection(Projection(Technologique,titreProjet),Projection(Social,titreProjet
 La classe mère est abstract :
 Projection(Projet,titre)=Union(Projection(Artistique,titreProjet),Projection(Social,titreProjet),Projection(Technologique,titreProjet))
 
-* Contraites de à l'héritage sur Personne par classes filles :
+* Contraintes de à l'héritage sur Personne par classes filles :
 Aucune car il n'y a pas de clé commune aux deux filles.
 
 * Contraintes de l'héritage sur Contrepartie par réferences :
