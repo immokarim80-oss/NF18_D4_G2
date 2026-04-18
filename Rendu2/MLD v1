@@ -57,8 +57,8 @@ La classe mère est abstract :
 Projection(Contrepartie,idContrepartie)=Union(Projection(Numerique,idContreNum), Projection(Physique, idContrePhy))
 
 Contraintes supplémentaires :
-* Le contributeur doit avoir financé au moins une fois un projet pour pouvoir donner une note;
-* Le contributeur ne peut donner qu'un seul avis (attribut description) par projet
+* Le contributeur doit avoir financé au moins une fois un projet pour pouvoir donner une note :
+Inclusion(Projection(Evaluation, pseudo, titre),Projection(Contribution, pseudoContributeur, titreProjet))
 
-
-
+* Le contributeur ne peut donner qu'un seul avis (attribut description) par projet :
+Cle(Projection(Evaluation, pseudo, titre))
