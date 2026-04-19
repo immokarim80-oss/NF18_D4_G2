@@ -207,7 +207,7 @@ Contribution des membres :
 | ------ | ------  | -----  | -----  |
 | README |   98%   |    2%  |    0%  |
 |   UML  |    2%   |   50%  |   48%  |
-|   MLD  |    %   |   %  |   %  |
+|   MLD  |    34%  |   34%  |   32%  |
 
 # Pourcentage du projet: 42%
 
