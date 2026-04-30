@@ -32,7 +32,7 @@ Physique(#idContrePhy=>Contrepartie, poids: decimal, frais: decimal, nom_Transpo
 Numerique(#idContreNum=>Contrepartie, format: str, taille: decimal) avec {taille>0 et taille en Mo}
 
 Contribution(#pseudoContributeur=>Contributeur, #titreProjet=>Projet, #date: datetime, montant: decimal, contrepartie=>Contrepartie) 
-avec {montant>0; (pseudoContributeur, titreProjet, date) clé composé; date clé locale;
+avec {montant>0; (pseudoContributeur, titreProjet, date) clé composé; date clé locale; contrepartie optionnel
 Projection(Projet, titre) = Projection(Contribution, titreProjet);
 Projection(Contributeur, pseudo) = Projection(Contribution, pseudoContributeur)}
 
@@ -41,7 +41,7 @@ avec {(titreProjet, nomMembre, prenomMembre, dateNaissMembre) clé composé;
 Projection(Projet,titre)=Projection(Role,titreProjet);
 Projection(Membre,nom,prenom,date_naissance)=Projection(Role, nomMembre,prenomMembre,dateNaissMembre)}
 
-* Contraites de l'héritage sur Projet par références:
+* Contraintes de l'héritage sur Projet par références:
 Intersection(Projection(Artistique,titreProjet),Projection(Social,titreProjet))={}
 Intersection(Projection(Artistique,titreProjet),Projection(Technologique,titreProjet))={}
 Intersection(Projection(Technologique,titreProjet),Projection(Social,titreProjet))={}
