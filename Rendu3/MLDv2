@@ -1,0 +1,64 @@
+Tous les attributs sont NOT NULL par défaut
+
+Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget>0; annee_creation>1800}
+
+Projet(#titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire)
+avec {objectif_financier>0; objectif_financier en euros; incubateur_partenaire optionnel;
+Projection(Incubateur_partenaire,nom) ⊆ Projection(Projet, incubateur_partenaire))
+
+Artistique(#titreProjet=>Projet, medium_principal: str)
+
+Technologique(#titreProjet=>Projet, type_innovation: str)
+
+Social(#titreProjet=>Projet, region_cible:str)
+
+ONG(#numero:str,nom:str,pays:str)
+
+ONGSoutientProjetSocial(#numero=>ONG, #titre=>Social) avec {(numero,titre) clé composé}
+
+Contributeur(#pseudo:str, nom:str, date_naissance:date, mail:str) avec {mail UNIQUE NOT NULL}
+
+Membre(#nom:str, #prenom:str, #date_naissance:date, pays:str) avec {(nom,prenom,date_naissance) une clé composé}
+
+Evaluation(#titre=>Projet, #pseudo=>Contributeur, description:str, note:int, date:date) avec {note>=1 AND note<=5;
+Projection(Projet,titre)=Projection(Evaluation,titre)}
+
+Contrepartie(#idContrepartie: int)
+
+Transporteur(#nom: str, delai: int) avec {delai>=0 et delai en jours}
+
+Physique(#idContrePhy=>Contrepartie, poids: decimal, frais: decimal, nom_Transporteur=>Transporteur) avec {poids>0; frais>=0; Projection(Physique, nom_Transporteur)=Projection(Transporteur,nom)}
+
+Numerique(#idContreNum=>Contrepartie, format: str, taille: decimal) avec {taille>0 et taille en Mo}
+
+Contribution(#pseudoContributeur=>Contributeur, #titreProjet=>Projet, #date: datetime, montant: decimal, contrepartie=>Contrepartie) 
+avec {montant>0; (pseudoContributeur, titreProjet, date) clé composé; date clé locale;
+Projection(Projet, titre) = Projection(Contribution, titreProjet);
+Projection(Contributeur, pseudo) = Projection(Contribution, pseudoContributeur)}
+
+Role(#titreProjet=>Projet, #nomMembre=>Membre(nom), #prenomMembre=>Membre(prenom), #dateNaissMembre=>Membre(date_naissance), nom: enum{'chef_projet','developpeur','designer','community_manager'}) 
+avec {(titreProjet, nomMembre, prenomMembre, dateNaissMembre) clé composé;
+Projection(Projet,titre)=Projection(Role,titreProjet);
+Projection(Membre,nom,prenom,date_naissance)=Projection(Role, nomMembre,prenomMembre,dateNaissMembre)}
+
+* Contraites de l'héritage sur Projet par références:
+Intersection(Projection(Artistique,titreProjet),Projection(Social,titreProjet))={}
+Intersection(Projection(Artistique,titreProjet),Projection(Technologique,titreProjet))={}
+Intersection(Projection(Technologique,titreProjet),Projection(Social,titreProjet))={}
+La classe mère est abstract :
+Projection(Projet,titre)=Union(Projection(Artistique,titreProjet),Projection(Social,titreProjet),Projection(Technologique,titreProjet))
+
+* Contraintes de à l'héritage sur Personne par classes filles :
+Aucune car il n'y a pas de clé commune aux deux filles.
+
+* Contraintes de l'héritage sur Contrepartie par réferences :
+Intersection(Projection(Numerique,idContreNum), Projection(Physique, idContrePhy))={}
+La classe mère est abstract :
+Projection(Contrepartie,idContrepartie)=Union(Projection(Numerique,idContreNum), Projection(Physique, idContrePhy))
+
+Contraintes supplémentaires :
+* Le contributeur doit avoir financé au moins une fois un projet pour pouvoir donner une note :
+Inclusion(Projection(Evaluation, pseudo, titre),Projection(Contribution, pseudoContributeur, titreProjet))
+
+* Le contributeur ne peut donner qu'un seul avis (attribut description) par projet :
+Cle(Projection(Evaluation, pseudo, titre))
