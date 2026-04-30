@@ -131,3 +131,93 @@ CREATE TABLE Role (
     FOREIGN KEY (idProjet) REFERENCES Projet(idProjet),
     FOREIGN KEY (idMembre) REFERENCES Membre(idMembre)
 );
+
+INSERT INTO Incubateur_partenaire VALUES
+('Incub1', 2005, 1000000),
+('Incub2', 2017, 300000),
+('Incub3', 2020, 500000),
+('Incub4', 1990, 80000);
+
+INSERT INTO Projet VALUES
+(1, 'ProjetMusique1', '...', 100000, '2026-01-01', 'Incub3'),
+(2, 'ProjetPeinture1', '...', 500000, '2020-11-12', 'Incub2'),
+(3, 'ProjetSyrie1', '...', 20000, '2008-05-18', 'Incub1'),
+(4, 'ProjetSoudan1', '...', 2000000, '2018-06-24', 'Incub2'),
+(5, 'ProjetBDD1', '...', 150000, '2025-01-03', 'Incub3'),
+(6, 'ProjetIA1', '...', 32000, '2009-10-18', 'Incub4');
+
+INSERT INTO Artistique VALUES
+(1, 'musique'),
+(2, 'peinture');
+
+INSERT INTO Technologique VALUES
+(5, 'BDD'),
+(6, 'IA');
+
+INSERT INTO Social VALUES
+(3, 'Syrie'),
+(4, 'Soudan');
+
+INSERT INTO ONG VALUES
+('A1', 'Amnesty International', 'Royaume-Uni');
+
+INSERT INTO ONGSoutientProjetSocial VALUES
+('A1', 3);
+
+INSERT INTO Contributeur VALUES
+('user1', 'A', '2000-01-01', 'mail1@gmail.com'),
+('user2', 'B', '2006-11-01', 'mail2@gmail.com'),
+('user3', 'B', '1986-04-25', 'mail3@gmail.com');  
+
+INSERT INTO Membre VALUES
+(1, 'Kojima', 'Hideo', '1963-08-24', 'Japon'),
+(2, 'Shinkawa', 'Yoji', '1971-12-25', 'Japon');
+
+INSERT INTO Evaluation VALUES
+(1, 'user1', 'Note projet musique', 5, '2026-02-11'),
+(2, 'user2', 'Note projet peinture', 5, '2021-12-05'),
+(3, 'user2', 'Note projet Syrie', 5, '2010-12-11'),
+(4, 'user2', 'Note projet Soudan', 4, '2020-06-01'),
+(5, 'user3', 'Note projet BDD', 5, '2025-11-01'),
+(6, 'user3', 'Note projet IA', 5, '2010-10-22');
+
+INSERT INTO Contrepartie VALUES
+(1),
+(2),
+(3),
+(4),
+(5),
+(6);
+
+INSERT INTO Transporteur VALUES
+(1, 'DHL', 5),
+(2, 'Chronopost', 3),
+(3, 'Amazon', 3);
+
+INSERT INTO Physique VALUES
+(1, 10.5, 10, 1),
+(2, 1, 5, 2),
+(5, 2, 2, 2),
+(6, 1, 5, 3);
+
+INSERT INTO Numerique VALUES
+(3, 'pdf', 0.5),
+(4, 'MP4', 512);
+
+INSERT INTO Contribution VALUES
+('user1', 1, '2026-02-01 10:00:00', 50, 1),
+('user2', 2, '2026-02-01 10:00:00', 100, 2),
+('user2', 3, '2010-02-01 10:00:00', 25, 3),
+('user2', 4, '2020-02-01 10:00:00', 50, 4),
+('user3', 5, '2025-02-01 10:00:00', 10, 5),
+('user3', 6, '2010-02-01 10:00:00', 500, 6);
+
+INSERT INTO Role VALUES
+(1, 1, 'chef_projet'),
+(1, 2, 'developpeur'),
+(2, 1, 'designer'),
+(3, 1, 'chef_projet'),
+(3, 2, 'designer'),
+(4, 1, 'chef_projet'),
+(5, 2, 'developpeur'),
+(6, 1, 'chef_projet');
