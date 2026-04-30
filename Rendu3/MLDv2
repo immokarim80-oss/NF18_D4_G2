@@ -44,7 +44,7 @@ Projection(Membre,idMembre)=Projection(Role, idMembre)}
 * Contraintes de l'héritage sur Projet par références:
 Intersection(Projection(Artistique,idProjet),Projection(Social,idProjet))={}
 Intersection(Projection(Artistique,idProjet),Projection(Technologique,idProjet))={}
-Intersection(Projection(Technologique,titreProjet),Projection(Social,idProjet))={}
+Intersection(Projection(Technologique,idProjet),Projection(Social,idProjet))={}
 La classe mère est abstract :
 Projection(Projet,idProjet)=Union(Projection(Artistique,idProjet),Projection(Social,idProjet),Projection(Technologique,idProjet))
 
@@ -58,7 +58,7 @@ Projection(Contrepartie,idContrepartie)=Union(Projection(Numerique,idContreNum),
 
 Contraintes supplémentaires :
 * Le contributeur doit avoir financé au moins une fois un projet pour pouvoir donner une note :
-Inclusion(Projection(Evaluation, pseudo, titre),Projection(Contribution, pseudoContributeur, titreProjet))
+Inclusion(Projection(Evaluation, pseudo, idProjet),Projection(Contribution, pseudoContributeur, idProjet))
 
 * Le contributeur ne peut donner qu'un seul avis (attribut description) par projet :
-Cle(Projection(Evaluation, pseudo, titre))
+Cle(Projection(Evaluation, pseudo, idProjet))
