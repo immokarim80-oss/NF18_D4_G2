@@ -4,7 +4,6 @@ Incubateur_partenaire(#nom:str, annee_creation:int, budget:decimal) avec {budget
 
 Projet(#idProjet: int, titre:str, description : str, objectif_financier : decimal, date_lancement:date, incubateur_partenaire=>Incubateur_partenaire)
 avec {(idProjet) clé artificielle; objectif_financier>0; objectif_financier en euros; incubateur_partenaire optionnel;}
-Projection(Incubateur_partenaire,nom) ⊆ Projection(Projet, incubateur_partenaire))
 
 Artistique(#idProjet=>Projet, medium_principal: str)
 
@@ -21,7 +20,6 @@ Contributeur(#pseudo:str, nom:str, date_naissance:date, mail:str) avec {mail UNI
 Membre(#idMembre: int, nom:str, prenom:str, date_naissance:date, pays:str) avec {(idMembre) clé artificielle;}
 
 Evaluation(#idProjet=>Projet, #pseudo=>Contributeur, description:str, note:int, date:date) avec {note>=1 AND note<=5;
-Projection(Projet,idProjet)=Projection(Evaluation,idProjet)}
 
 Contrepartie(#idContrepartie: int) avec {(idContrepartie) clé artificielle;}
 
