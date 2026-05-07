@@ -12,27 +12,27 @@ CREATE TABLE Projet (
     date_lancement DATE NOT NULL,
     incubateur_partenaire VARCHAR(50),
 
-    FOREIGN KEY (incubateur_partenaire) REFERENCES Incubateur_partenaire(nom)
+    FOREIGN KEY (incubateur_partenaire) REFERENCES Incubateur_partenaire(nom) ON DELETE CASCADE
 );
 
 CREATE TABLE Artistique(
     idProjet INT PRIMARY KEY,
     medium_principal VARCHAR(50) NOT NULL,
 
-    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet)
+    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet) ON DELETE CASCADE
 );
 
 CREATE TABLE Technologique (
     idProjet INT PRIMARY KEY,
     type_innovation VARCHAR(50) NOT NULL,
 
-    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet)
+    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet) ON DELETE CASCADE
 );
 
 CREATE TABLE Social (
     idProjet INT PRIMARY KEY,
     region_cible VARCHAR(50) NOT NULL,
-    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet)
+    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet) ON DELETE CASCADE
 );
 
 CREATE TABLE ONG (
@@ -46,8 +46,8 @@ CREATE TABLE ONGSoutientProjetSocial (
     idProjet INT,
 
     PRIMARY KEY (numero, idProjet),
-    FOREIGN KEY (numero) REFERENCES ONG(numero),
-    FOREIGN KEY (idProjet) REFERENCES Social(idProjet)
+    FOREIGN KEY (numero) REFERENCES ONG(numero) ON DELETE CASCADE,
+    FOREIGN KEY (idProjet) REFERENCES Social(idProjet) ON DELETE CASCADE
 );
 
 CREATE TABLE Contributeur (
@@ -75,8 +75,8 @@ CREATE TABLE Evaluation (
     date DATE NOT NULL,
 
     PRIMARY KEY (pseudo, idProjet),
-    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet),
-    FOREIGN KEY (pseudo) REFERENCES Contributeur(pseudo)
+    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet) ON DELETE CASCADE,
+    FOREIGN KEY (pseudo) REFERENCES Contributeur(pseudo) ON DELETE CASCADE
 );
 
 CREATE TABLE Contrepartie (
@@ -95,15 +95,15 @@ CREATE TABLE Physique (
     poids DECIMAL NOT NULL CHECK (poids > 0),
     frais DECIMAL NOT NULL CHECK (frais >= 0),
     idTransporteur INT NOT NULL,
-    FOREIGN KEY (idContrePhy) REFERENCES Contrepartie(idContrepartie),
-    FOREIGN KEY (idTransporteur) REFERENCES Transporteur(idTransporteur)
+    FOREIGN KEY (idContrePhy) REFERENCES Contrepartie(idContrepartie) ON DELETE CASCADE,
+    FOREIGN KEY (idTransporteur) REFERENCES Transporteur(idTransporteur) ON DELETE CASCADE
 );
 
 CREATE TABLE Numerique (
     idContreNum INT PRIMARY KEY,
     format VARCHAR(50) NOT NULL,
     taille DECIMAL NOT NULL CHECK (taille > 0),
-    FOREIGN KEY (idContreNum) REFERENCES Contrepartie(idContrepartie)
+    FOREIGN KEY (idContreNum) REFERENCES Contrepartie(idContrepartie) ON DELETE CASCADE
 );
 
 CREATE TABLE Contribution (
@@ -115,9 +115,9 @@ CREATE TABLE Contribution (
 
     PRIMARY KEY (pseudoContributeur, idProjet, date),
 
-    FOREIGN KEY (pseudoContributeur) REFERENCES Contributeur(pseudo),
-    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet),
-    FOREIGN KEY (contrepartie) REFERENCES Contrepartie(idContrepartie)
+    FOREIGN KEY (pseudoContributeur) REFERENCES Contributeur(pseudo) ON DELETE CASCADE,
+    FOREIGN KEY (idProjet) REFERENCES Projet(idProjet) ON DELETE CASCADE,
+    FOREIGN KEY (contrepartie) REFERENCES Contrepartie(idContrepartie) ON DELETE CASCADE
 );
 
 CREATE TABLE Role (
