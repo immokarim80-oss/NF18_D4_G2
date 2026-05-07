@@ -1,5 +1,7 @@
 # NF18_D4_G2
 
+Les Bases de données (tuxa) sont présentes sur le compte nf18p090
+
 
 Tous les Attributs sont NON NULL par défaut
 
