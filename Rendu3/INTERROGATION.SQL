@@ -13,7 +13,7 @@ INNER JOIN membre m ON m.idMembre = r.idMembre
 WHERE (m.nom = 'Kojima' AND m.prenom = 'Hideo')
     OR (m.nom = 'Shinkawa' AND m.prenom = 'Yoji')
 GROUP BY a.idProjet
-HAVING COUNT(DISTINCT m.idMembre) = 2
+HAVING COUNT(DISTINCT m.idMembre) = 2;
 
 SELECT AVG(e.note) AS moyenne
 FROM Evaluation e
@@ -27,7 +27,7 @@ WHERE o.nom = 'Amnesty International'
         WHERE c.pseudoContributeur = e.pseudo
         AND c.idProjet = e.idProjet
         AND c.montant > 50. 
-    )
+    );
 
 SELECT p.idProjet, p.titre,
     (SELECT COUNT(DISTINCT c.pseudoContributeur)
@@ -38,5 +38,5 @@ SELECT p.idProjet, p.titre,
     AND t.nom = 'Chronopost'
     ) AS nb_users
 FROM Projet p
-WHERE p.incubateur_partenaire IS NOT NULL
+WHERE p.incubateur_partenaire IS NOT NULL;
 
