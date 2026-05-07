@@ -2,6 +2,19 @@ DROP TABLE IF EXISTS
     Contribution,
     Projet,
     Personne,
-    Utilisateur,
-    Admin
+    Contributeur,
+    Incubateur_partenaire,
+    Artistique,
+    Technologique,
+    Social,
+    ONG,
+    ONGSoutientProjetSocial,
+    Contributeur,
+    Membre,
+    Evaluation,
+    Contrepartie,
+    Transporteur,
+    Physique,
+    Numerique,
+    Role
 CASCADE;
