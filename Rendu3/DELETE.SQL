@@ -10,7 +10,7 @@ DELETE FROM Evaluation
 
 WHERE idProjet = 7
 
-  AND pseudoContributeur = 'user4';
+  AND pseudo = 'user4';
 
 DELETE FROM Role
 
@@ -20,10 +20,10 @@ WHERE idProjet = 1
 
 DELETE FROM Physique
 
-WHERE idContrepartie = 10;
+WHERE idContrePhy = 10;
 
 DELETE FROM Numerique
 
-WHERE idContrepartie = 12;
+WHERE idContreNum = 12;
 
 DELETE FROM Contrepartie;
