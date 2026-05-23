@@ -201,15 +201,45 @@ Utilisation de l'IA :
 | README |   non   |        |
 |   UML  |   non   |        |
 |   MLD  |   non   |        |
+|   SQL  |   non   |        |
+| Python |   oui   |        |
+
+
+Prompt 1:
+
+"Adapte mon projet Python existant pour créer uniquement un fichier main.py, qui sera le point d’entrée de l’application en ligne de commande.
+
+Je ne veux pas recréer les tables, car elles existent déjà dans ma base de données. Je ne veux pas non plus créer de classes.
+
+Mon projet possède déjà une base de données et des fichiers/fonctions pour interagir avec la base, par exemple : connexion à la base de données, INSERT, SELECT, UPDATE, DELETE, affichage des données.
+
+Objectif : Créer un main.py simple, clair et organisé, avec un menu principal permettant de choisir un rôle au démarrage :
+
+1 - Utilisateur
+2 - Admin
+3 - Quitter
+
+Pour le menu Utilisateur, proposer Consulter les données, Ajouter des données et Retour
+
+Pour le menu Admin, proposer INSERT, UPDATE, DELETE, SELECT, Afficher toutes les données et Retour. L’Admin doit avoir accès aux opérations CRUD.
+
+Ne pas créer les tables dans main.py et ne pas ajouter d’option “Créer les tables”. Réutiliser les fonctions déjà existantes du projet autant que possible. Adapter uniquement ce qui est nécessaire et garder un code simple, clair et adapté à un niveau étudiant."
+
+Prompt 2:
+
+"Fais un README pour mon projet"
 
 
 Contribution des membres :
 
 | rendu  | Ibrahim | Karim  | Vivian |
 | ------ | ------  | -----  | -----  |
-| README |   98%   |    2%  |    0%  |
+| README |   94%   |    4%  |    2%  |
 |   UML  |    2%   |   50%  |   48%  |
-|   MLD  |    34%  |   34%  |   32%  |
+|   MLD  |   34%   |   34%  |   32%  |
+|   SQL  |   32%   |   38%  |   30%  |
+| Python |   10%   |   38%  |   52%  |
 
-# Pourcentage du projet: 42%
+
+# Pourcentage du projet: 60%
 
