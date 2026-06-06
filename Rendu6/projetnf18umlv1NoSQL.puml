@@ -1,0 +1,229 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+class Projet <<collection>> {
+_id: ObjectId
+
+```
+titre: String
+description: String
+objectif_financier: Decimal
+date_lancement: Date
+
+type_projet: String
+
+type_innovation: String
+medium_principal: String
+region_cible: String
+
+incubateur_partenaire_id: ObjectId
+ongs_ids: ObjectId[]
+```
+
+}
+
+class RoleProjet <<embedded>> {
+membre_id: ObjectId
+role: Membre_role
+}
+
+class Contribution <<embedded>> {
+contributeur_id: ObjectId
+montant: Decimal
+date: Datetime
+
+```
+contrepartie_id: ObjectId
+```
+
+}
+
+class Evaluation <<embedded>> {
+contributeur_id: ObjectId
+description: String
+note: Int
+date: Date
+}
+
+class Contrepartie <<embedded>> {
+_id: ObjectId
+
+```
+type: String
+
+format: String
+taille: Decimal
+
+poids: Decimal
+frais: Decimal
+
+transporteur_nom: String
+transporteur_delai: Int
+```
+
+}
+
+class Membre <<collection>> {
+_id: ObjectId
+
+```
+nom: String
+prenom: String
+date_naissance: Date
+pays: String
+```
+
+}
+
+class Contributeur <<collection>> {
+_id: ObjectId
+
+```
+nom: String
+prenom: String
+date_naissance: Date
+
+pseudo: String
+mail: String
+```
+
+}
+
+class Incubateur_partenaire <<collection>> {
+_id: ObjectId
+
+```
+nom: String
+annee_creation: Int
+budget: Decimal
+```
+
+}
+
+class ONG <<collection>> {
+_id: ObjectId
+
+```
+numero: String
+nom: String
+pays: String
+```
+
+}
+
+enum Membre_role {
+chef_projet
+developpeur
+designer
+community_manager
+}
+
+Projet "1" *-- "1..*" RoleProjet : embeds
+Projet "1" *-- "0..*" Contribution : embeds
+Projet "1" *-- "0..*" Evaluation : embeds
+Projet "1" *-- "0..*" Contrepartie : embeds
+
+RoleProjet "0..*" --> "1" Membre : reference
+
+Contribution "0..*" --> "1" Contributeur : reference
+Evaluation "0..*" --> "1" Contributeur : reference
+
+Projet "0..*" --> "0..1" Incubateur_partenaire : reference
+Projet "0..*" --> "0..*" ONG : reference
+
+note top of Projet
+type_projet ∈ {
+technologique,
+artistique,
+social
+}
+
+Si type_projet = technologique :
+type_innovation NOT NULL
+
+Si type_projet = artistique :
+medium_principal NOT NULL
+
+Si type_projet = social :
+region_cible NOT NULL
+
+objectif_financier > 0
+objectif_financier en euros
+end note
+
+note bottom of RoleProjet
+Chaque membre possède un rôle
+dans le contexte d'un projet.
+end note
+
+note bottom of Contribution
+montant > 0
+
+Chaque contribution est
+rattachée à un contributeur.
+
+contrepartie_id est optionnel.
+end note
+
+note bottom of Evaluation
+Le contributeur doit avoir
+contribué au projet avant
+de pouvoir l'évaluer.
+
+Un seul avis par
+(contributeur, projet).
+
+note >= 1
+note <= 5
+end note
+
+note bottom of Contrepartie
+type ∈ {
+numerique,
+physique
+}
+
+Si type = numerique :
+
+format NOT NULL
+taille > 0
+taille en Mo
+
+Si type = physique :
+
+poids > 0
+frais >= 0
+
+transporteur_nom NOT NULL
+transporteur_delai >= 0
+end note
+
+note top of Incubateur_partenaire
+budget > 0
+annee_creation > 1800
+end note
+
+note bottom of Contributeur
+pseudo UNIQUE
+
+mail UNIQUE
+NOT NULL
+end note
+
+note bottom of Membre
+(nom, prenom,
+date_naissance)
+est une clé candidate
+end note
+
+note as N1
+Tous les attributs sont
+NOT NULL par défaut.
+
+Les attributs dépendant
+du type constituent les
+seules exceptions.
+end note
+
+@enduml
