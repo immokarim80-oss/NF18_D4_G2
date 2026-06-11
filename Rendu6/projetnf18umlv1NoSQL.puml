@@ -1,54 +1,28 @@
 @startuml
 skinparam classAttributeIconSize 0
 
+' --- Classes Principales (Tables SQL indépendantes) ---
+
 class Projet {
-    +idProjet: INT {key}
+    +idProjet: INT {PK}
     +titre: VARCHAR
     +description: VARCHAR
     +objectif_financier: DECIMAL
     +date_lancement: DATE
-    +type_projet: VARCHAR
+    +type_projet: enum {technologique, artistique, social}
     +type_innovation: VARCHAR [0..1]
     +medium_principal: VARCHAR [0..1]
     +region_cible: VARCHAR [0..1]
-    +ongs_soutien: VARCHAR[] 
+    +ongs_soutien: VARCHAR[]
+    -- Champs JSONB --
     +roles: JSONB
     +contributions: JSONB
     +evaluations: JSONB
     +contreparties: JSONB
 }
 
-class RoleProjet {
-    +idMembre: INT
-    +nom_role: VARCHAR
-}
-
-class Contribution {
-    +pseudoContributeur: VARCHAR
-    +date: TIMESTAMP
-    +montant: DECIMAL
-    +idContrepartie: INT [0..1]
-}
-
-class Evaluation {
-    +pseudoContributeur: VARCHAR
-    +description: VARCHAR
-    +note: INT
-    +date: DATE
-}
-
-class Contrepartie {
-    +idContrepartie: INT
-    +type_contrepartie: VARCHAR
-    +format: VARCHAR [0..1]
-    +taille: DECIMAL [0..1]
-    +poids: DECIMAL [0..1]
-    +frais: DECIMAL [0..1]
-    +idTransporteur: INT [0..1]
-}
-
 class Membre {
-    +idMembre: INT {key}
+    +idMembre: INT {PK}
     +nom: VARCHAR
     +prenom: VARCHAR
     +date_naissance: DATE
@@ -59,7 +33,7 @@ class Contributeur {
     +pseudo: VARCHAR {PK}
     +nom: VARCHAR
     +date_naissance: DATE
-    +mail: VARCHAR
+    +mail: VARCHAR {UNIQUE}
 }
 
 class ONG {
@@ -69,36 +43,82 @@ class ONG {
 }
 
 class Incubateur_partenaire {
-    +nom: VARCHAR {key}
+    +nom: VARCHAR {PK}
     +annee_creation: INT
     +budget: DECIMAL
 }
 
+' --- Classes Imbriquées (Structures JSONB dans Projet) ---
+
+class RoleProjet {
+    +nom_role: enum {chef_projet, developpeur, designer, community_manager}
+}
+
+class Contribution {
+    +date: TIMESTAMP
+    +montant: DECIMAL
+}
+
+class Evaluation {
+    +description: VARCHAR
+    +note: INT
+    +date: DATE
+}
+
+class Contrepartie {
+    +idContrepartie: INT
+    +type_contrepartie: enum {numerique, physique}
+    +format: VARCHAR [0..1]
+    +taille: DECIMAL [0..1]
+    +poids: DECIMAL [0..1]
+    +frais: DECIMAL [0..1]
+}
+
 class Transporteur {
-    +idTransporteur: INT {key}
     +nom: VARCHAR
     +delai: INT
 }
 
-' --- Compositions : Symbolisent l'intégration en tant que champs JSONB dans Projet ---
+' --- Compositions : Implémentation Documentaire (Embarquement JSONB) ---
+
 Projet *-- "1..*" RoleProjet
 Projet *-- "0..*" Contribution
 Projet *-- "0..*" Evaluation
 Projet *-- "0..*" Contrepartie
+Contrepartie *-- "0..1" Transporteur : "est expédiée via >"
 
-' --- Associations Traditionnelles SQL restantes (Clés étrangères standards) ---
-Projet "0..*" -- "0..1" Incubateur_partenaire : "est hébergé chez >"
+' --- Associations : Implémentation Relationnelle (Clés Étrangères) ---
+
+Projet "0..*" -- "0..1" Incubateur_partenaire : "est hébergé par >"
+Projet "0..*" -- "0..*" ONG : "est soutenu par >"
+
 RoleProjet "0..*" -- "1" Membre : "concerne >"
-Contribution "0..*" -- "1" Contributeur : "émise par >"
-Evaluation "0..*" -- "1" Contributeur : "rédigée par >"
-Contrepartie "0..*" -- "0..1" Transporteur : "expédiée par >"
+Contribution "0..*" -- "1" Contributeur : "est effectuée par >"
+Contribution "0..*" -- "0..1" Contrepartie : "concerne >"
+Evaluation "0..*" -- "1" Contributeur : "est rédigée par >"
+
+' --- Notes de Structure ---
 
 note top of Projet
-  <b>Note NF18 - Semaine 13 (Modèle Hybride)</b>
-  Les classes composites (losanges pleins) sont implémentées 
-  comme des tableaux d'objets au format <b>JSONB</b> dans la table Projet.
-  L'héritage de Projet (Technologique, Artistique, Social) est fusionné (Single Table).
-  L'association historique M-N avec ONG est stockée sous forme de tableau simple textuel (ongs_soutien).
+  <b>MODÈLE HYBRIDE JSON-RELATIONNEL</b>
+  Le sous-document <b>Transporteur</b> est maintenant 
+  directement embarqué dans l'objet <b>Contrepartie</b>,
+  lui-même inclus dans le JSONB de <b>Projet</b>.
+end note
+
+note bottom of Contrepartie
+  <b>Spécialisation interne :</b>
+  Si type = 'numerique' : format, taille NOT NULL
+  Si type = 'physique' : poids, frais, transporteur NOT NULL
+end note
+
+note as NoteGeneral
+  <b>LES 5 TABLES SQL PHYSIQUES :</b>
+  1. Projet (incluant rôles, contributions, evals, contreparties et transporteurs)
+  2. Membre
+  3. Contributeur
+  4. ONG
+  5. Incubateur_partenaire
 end note
 
 @enduml
