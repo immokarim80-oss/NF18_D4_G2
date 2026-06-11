@@ -2,8 +2,6 @@ Toutes les propriétés sont NOT NULL par défaut, sauf indication contraire.
 
 Incubateur_partenaire (#nom: str, annee_creation: int, budget: decimal) avec {budget > 0; annee_creation > 1800}
 
-Transporteur (#idTransporteur: int, nom: str, delai: int) avec {idTransporteur clé; delai >= 0 en jours}
-
 ONG (#numero: str, nom: str, pays: str)
 
 Membre (#idMembre: int, nom: str, prenom: str, date_naissance: date, pays: str) avec {idMembre clé}
@@ -25,9 +23,19 @@ Projet (#idProjet: int,titre: str,description: str,objectif_financier: decimal,d
         ],
 
         contreparties: list< json > [
-        { idContrepartie: int, type_contrepartie: enum{'numerique', 'physique'}, format: str ou NULL, taille: decimal ou NULL, poids: decimal ou NULL, frais: decimal ou NULL, idTransporteur: int ou NULL }
-        ]
-        ) avec {idProjet clé; objectif_financier > 0}
+{
+idContrepartie: int,
+type_contrepartie: enum{'numerique', 'physique'},
+format: str (optionnel),
+taille: decimal (optionnel),
+poids: decimal (optionnel),
+frais: decimal (optionnel),
+transporteur: json (optionnel) [
+{ nom: str, delai: int }
+]
+}
+]
+) avec {idProjet clé; objectif_financier > 0}
 
 
 
