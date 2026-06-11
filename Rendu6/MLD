@@ -1,237 +1,70 @@
-Tous les attributs sont NOT NULL par défaut, sauf indication contraire.
-
-Incubateur_partenaire(
-#nom: str,
-annee_creation: int,
-budget: decimal
-)
-avec {budget > 0; annee_creation > 1800}
-
-ONG(
-#numero: str,
-nom: str,
-pays: str
-)
-
-Membre(
-#idMembre: ObjectId,
-nom: str,
-prenom: str,
-date_naissance: date,
-pays: str
-)
-avec {
-(idMembre) clé artificielle;
-(nom, prenom, date_naissance) clé candidate
-}
-
-Contributeur(
-#pseudo: str,
-nom: str,
-date_naissance: date,
-mail: str
-)
-avec {
-mail UNIQUE NOT NULL
-}
-
-Projet(
-#idProjet: ObjectId,
-titre: str,
-description: str,
-objectif_financier: decimal,
-date_lancement: date,
-
-type_projet: enum{'technologique','artistique','social'},
-type_innovation: str,
-medium_principal: str,
-region_cible: str,
-
-incubateur_partenaire=>Incubateur_partenaire,
-ongs_ids: list<ONG.numero>,
-
-roles: list<
-    {
-        membre=>Membre,
-        nom: enum{'chef_projet','developpeur','designer','community_manager'}
-    }
->,
-
-contributions: list<
-    {
-        contributeur=>Contributeur,
-        date: datetime,
-        montant: decimal,
-        contrepartie_id: ObjectId
-    }
->,
-
-evaluations: list<
-    {
-        contributeur=>Contributeur,
-        description: str,
-        note: int,
-        date: date
-    }
->,
-
-contreparties: list<
-    {
-        idContrepartie: ObjectId,
-        type_contrepartie: enum{'numerique','physique'},
-
-        format: str,
-        taille: decimal,
+Toutes les propriétés sont NOT NULL par défaut, sauf indication contraire.
 
-        poids: decimal,
-        frais: decimal,
+Incubateur_partenaire (#nom: str, annee_creation: int, budget: decimal) avec {budget > 0; annee_creation > 1800}
 
-        transporteur: {
-            nom: str,
-            delai: int
-        }
-    }
->
-)
-avec {
-(idProjet) clé artificielle;
+Transporteur (#idTransporteur: int, nom: str, delai: int) avec {idTransporteur clé; delai >= 0 en jours}
 
-objectif_financier > 0;
-objectif_financier en euros;
+ONG (#numero: str, nom: str, pays: str)
 
-incubateur_partenaire optionnel;
+Membre (#idMembre: int, nom: str, prenom: str, date_naissance: date, pays: str) avec {idMembre clé}
 
-type_projet = 'technologique' => type_innovation NOT NULL;
-type_projet = 'artistique' => medium_principal NOT NULL;
-type_projet = 'social' => region_cible NOT NULL;
+Contributeur (#pseudo: str,nom: str,date_naissance: date,mail: str) avec {mail UNIQUE}
 
-type_projet != 'technologique' => type_innovation optionnel ou absent;
-type_projet != 'artistique' => medium_principal optionnel ou absent;
-type_projet != 'social' => region_cible optionnel ou absent;
+Projet (#idProjet: int,titre: str,description: str,objectif_financier: decimal,date_lancement: date, type_projet: enum{'technologique', 'artistique', 'social'},type_innovation: str ou NULL,medium_principal: str ou NULL,region_cible: str ou NULL,incubateur_partenaire => Incubateur_partenaire ou NULL,
+        ongs_soutien: list<ONG.numero>,
+        roles: list< json > [
+        { idMembre: int, nom_role: enum{'chef_projet', 'developpeur', 'designer', 'community_manager'} }
+        ],
 
-ongs_ids utilisé seulement si type_projet = 'social';
+        contributions: list< json > [
+        { pseudoContributeur: str, date: datetime, montant: decimal, idContrepartie: int ou NULL }
+        ],
 
-roles contient au moins un élément;
-chaque élément de roles référence un Membre existant;
-un même membre ne peut apparaître qu'une seule fois dans roles pour un même projet;
+        evaluations: list< json > [
+        { pseudoContributeur: str, description: str, note: int, date: date }
+        ],
 
-pour chaque contribution:
-contributeur référence un Contributeur existant;
-montant > 0;
-date est une clé locale pour un contributeur dans un même projet;
-contrepartie_id optionnel;
-si contrepartie_id est renseigné, alors contrepartie_id doit correspondre à un idContrepartie existant dans la liste contreparties du même Projet;
+        contreparties: list< json > [
+        { idContrepartie: int, type_contrepartie: enum{'numerique', 'physique'}, format: str ou NULL, taille: decimal ou NULL, poids: decimal ou NULL, frais: decimal ou NULL, idTransporteur: int ou NULL }
+        ]
+        ) avec {idProjet clé; objectif_financier > 0}
 
-pour chaque evaluation:
-contributeur référence un Contributeur existant;
-note >= 1 AND note <= 5;
-le contributeur doit avoir financé au moins une fois le projet;
-un contributeur ne peut donner qu'une seule évaluation par projet;
 
-pour chaque contrepartie:
-idContrepartie est une clé locale;
-type_contrepartie = 'numerique' => format NOT NULL AND taille > 0;
-taille en Mo;
-type_contrepartie = 'physique' => poids > 0 AND frais >= 0 AND transporteur NOT NULL;
-transporteur.delai >= 0;
-transporteur.delai en jours
-}
 
+Contraintes de spécialisation (Héritage fusionné) :
 
-Contraintes supplémentaires :
+    Si type_projet = 'technologique', alors type_innovation NOT NULL.
 
-* Contraintes de typage sur Projet :
+    Si type_projet = 'artistique', alors medium_principal NOT NULL.
 
-Le document Projet remplace l'héritage entre Projet, Artistique, Technologique et Social grâce à l'attribut type_projet.
+    Si type_projet = 'social', alors region_cible NOT NULL.
 
-type_projet ∈ {'technologique','artistique','social'}
+    Les trois sous-classes s'excluent mutuellement.
 
-Si type_projet = 'technologique', alors type_innovation est obligatoire.
-Si type_projet = 'artistique', alors medium_principal est obligatoire.
-Si type_projet = 'social', alors region_cible est obligatoire.
+Contraintes sur les Rôles :
 
+    Chaque objet contenu dans le tableau roles doit pointer vers un idMembre existant de la table Membre.
 
-* Contraintes sur les ONG :
+Contraintes sur les Contreparties :
 
-Les ONG ne concernent que les projets sociaux.
+    Si type_contrepartie = 'numerique', alors format NOT NULL, taille NOT NULL et {taille > 0 en Mo}.
 
-Si un projet possède des ongs_ids, alors type_projet = 'social'.
+    Si type_contrepartie = 'physique', alors poids NOT NULL, frais NOT NULL, idTransporteur NOT NULL, avec {poids > 0; frais >= 0}.
 
+    Chaque objet physique doit faire correspondre son idTransporteur avec un enregistrement existant dans la table Transporteur.
 
-* Contraintes sur les rôles :
+Contraintes sur les Contributions :
 
-Les rôles sont intégrés comme sous-documents dans Projet, car le rôle dépend de l'association entre un projet et un membre.
+    Chaque objet dans contributions doit posséder un pseudoContributeur existant dans la table Contributeur.
 
-Pour un même projet, un membre ne peut avoir qu'un seul rôle :
+    Si un idContrepartie est fourni dans l'objet de contribution, il doit obligatoirement être défini et exister localement au sein du tableau contreparties de ce même projet. {montant > 0 en euros}.
 
-Cle locale(Projet.roles.membre)
+Contraintes sur les Évaluations :
 
+    Chaque objet dans evaluations doit posséder un pseudoContributeur existant dans la table Contributeur.
 
-* Contraintes sur les contributions :
+    {note >= 1 AND note <= 5}.
 
-Les contributions sont intégrées comme sous-documents dans Projet, car elles sont directement liées au financement d'un projet et sont principalement consultées avec celui-ci.
+    Le champ pseudoContributeur doit être unique au sein du tableau evaluations pour un même projet donné (un utilisateur ne laisse qu'un seul avis par projet).
 
-Pour un même projet, une contribution est identifiée localement par le contributeur et la date :
-
-Cle locale(Projet.contributions.contributeur, Projet.contributions.date)
-
-Pour chaque contribution, le contributeur doit exister dans la collection Contributeur :
-
-Inclusion(
-    Projection(Projet.contributions, contributeur),
-    Projection(Contributeur, pseudo)
-)
-
-Si une contribution contient une contrepartie_id, alors cette contrepartie_id doit exister dans les contreparties du même projet :
-
-Inclusion locale(
-    Projet.contributions.contrepartie_id,
-    Projet.contreparties.idContrepartie
-)
-
-
-* Contraintes sur les évaluations :
-
-Les évaluations sont intégrées comme sous-documents dans Projet, car elles sont principalement consultées avec le projet.
-
-Le contributeur doit avoir financé au moins une fois le projet pour pouvoir donner une note :
-
-Inclusion locale(
-    Projection(Projet.evaluations, contributeur),
-    Projection(Projet.contributions, contributeur)
-)
-
-Le contributeur ne peut donner qu'un seul avis par projet :
-
-Cle locale(Projet.evaluations.contributeur)
-
-
-* Contraintes sur les contreparties :
-
-Les contreparties sont intégrées comme sous-documents dans Projet, car elles dépendent directement du projet.
-
-L'héritage entre Contrepartie, Numerique et Physique est remplacé par l'attribut type_contrepartie.
-
-type_contrepartie ∈ {'numerique','physique'}
-
-Si type_contrepartie = 'numerique':
-format NOT NULL;
-taille > 0;
-taille en Mo.
-
-Si type_contrepartie = 'physique':
-poids > 0;
-frais >= 0;
-transporteur NOT NULL;
-transporteur.delai >= 0;
-transporteur.delai en jours.
-
-
-* Contraintes sur le transporteur :
-
-Le transporteur est intégré comme sous-document de la contrepartie physique, car il est principalement consulté avec celle-ci et ne possède pas d'existence indépendante dans le système.
-
-
-* Contraintes de l'héritage sur Personne par classes filles :
-
-Aucune car il n'y a pas de clé commune aux deux filles.
+    Le pseudoContributeur présent dans un objet du tableau evaluations doit impérativement apparaître au moins une fois dans le champ pseudoContributeur d'un objet du tableau contributions de ce même projet (il faut avoir financé le projet pour pouvoir l'évaluer).
