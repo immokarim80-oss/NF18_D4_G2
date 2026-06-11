@@ -1,229 +1,122 @@
 @startuml
-
 skinparam classAttributeIconSize 0
 
-class Projet <<collection>> {
-_id: ObjectId
-
-```
-titre: String
-description: String
-objectif_financier: Decimal
-date_lancement: Date
-
-type_projet: String
-
-type_innovation: String
-medium_principal: String
-region_cible: String
-
-incubateur_partenaire_id: ObjectId
-ongs_ids: ObjectId[]
-```
-
+class Projet {
+    +idProjet: String
+    +titre: String
+    +description: String
+    +objectif_financier: Decimal
+    +date_lancement: Date
+    +type_projet: String
+    +type_innovation: String [0..1]
+    +medium_principal: String [0..1]
+    +region_cible: String [0..1]
 }
 
-class RoleProjet <<embedded>> {
-membre_id: ObjectId
-role: Membre_role
+class RoleProjet {
+    +role: String
 }
 
-class Contribution <<embedded>> {
-contributeur_id: ObjectId
-montant: Decimal
-date: Datetime
-
-```
-contrepartie_id: ObjectId
-```
-
+class Contribution {
+    +montant: Decimal
+    +date: Datetime
 }
 
-class Evaluation <<embedded>> {
-contributeur_id: ObjectId
-description: String
-note: Int
-date: Date
+class Evaluation {
+    +description: String
+    +note: Int
+    +date: Date
 }
 
-class Contrepartie <<embedded>> {
-_id: ObjectId
-
-```
-type: String
-
-format: String
-taille: Decimal
-
-poids: Decimal
-frais: Decimal
-
-transporteur_nom: String
-transporteur_delai: Int
-```
-
+class Contrepartie {
+    +idContrepartie: String
+    +type_contrepartie: String
+    +format: String [0..1]
+    +taille: Decimal [0..1]
+    +poids: Decimal [0..1]
+    +frais: Decimal [0..1]
+    +transporteur_nom: String [0..1]
+    +transporteur_delai: Int [0..1]
 }
 
-class Membre <<collection>> {
-_id: ObjectId
-
-```
-nom: String
-prenom: String
-date_naissance: Date
-pays: String
-```
-
+class Membre {
+    +idMembre: String
+    +nom: String
+    +prenom: String
+    +date_naissance: Date
+    +pays: String
 }
 
-class Contributeur <<collection>> {
-_id: ObjectId
-
-```
-nom: String
-prenom: String
-date_naissance: Date
-
-pseudo: String
-mail: String
-```
-
+class Contributeur {
+    +pseudo: String
+    +nom: String
+    +date_naissance: Date
+    +mail: String
 }
 
-class Incubateur_partenaire <<collection>> {
-_id: ObjectId
-
-```
-nom: String
-annee_creation: Int
-budget: Decimal
-```
-
+class ONG {
+    +numero: String
+    +nom: String
+    +pays: String
 }
 
-class ONG <<collection>> {
-_id: ObjectId
-
-```
-numero: String
-nom: String
-pays: String
-```
-
+class Incubateur_partenaire {
+    +nom: String
+    +annee_creation: Int
+    +budget: Decimal
 }
 
-enum Membre_role {
-chef_projet
-developpeur
-designer
-community_manager
-}
+' --- Compositions : Propriétés de type tableau (Imbrication NoSQL) ---
+Projet *-- "0..*" RoleProjet
+Projet *-- "0..*" Contribution
+Projet *-- "0..*" Evaluation
+Projet *-- "0..*" Contrepartie
 
-Projet "1" *-- "1..*" RoleProjet : embeds
-Projet "1" *-- "0..*" Contribution : embeds
-Projet "1" *-- "0..*" Evaluation : embeds
-Projet "1" *-- "0..*" Contrepartie : embeds
+' --- Associations Simples (Liaisons entre collections distinctes) ---
+RoleProjet "0..*" -- "1" Membre : "concerne >"
+Contribution "0..*" -- "1" Contributeur : "est effectuée par >"
+Contribution "0..*" -- "0..1" Contrepartie : "concerne >"
+Evaluation "0..*" -- "1" Contributeur : "est rédigée par >"
 
-RoleProjet "0..*" --> "1" Membre : reference
+Projet "0..*" -- "0..1" Incubateur_partenaire : "est soutenu par >"
+Projet "0..*" -- "0..*" ONG : "est associé à >"
 
-Contribution "0..*" --> "1" Contributeur : reference
-Evaluation "0..*" --> "1" Contributeur : reference
+' --- Note Générale : Structuration MongoDB ---
+note as NoteCollections
+  <b>STRUCTURE DE LA BASE DE DONNÉES MONGODB</b>
+  La base de données est composée de <b>5 collections</b> indépendantes :
+  1. <b>Projet</b> (Collection principale)
+  2. <b>Membre</b>
+  3. <b>Contributeur</b>
+  4. <b>ONG</b>
+  5. <b>Incubateur_partenaire</b>
 
-Projet "0..*" --> "0..1" Incubateur_partenaire : reference
-Projet "0..*" --> "0..*" ONG : reference
+  * Les classes <i>RoleProjet</i>, <i>Contribution</i>, <i>Evaluation</i> et <i>Contrepartie</i>
+    sont des sous-documents imbriqués directement à l'intérieur 
+    de la collection <b>Projet</b>.
+end note
 
+' --- Notes d'intégrité et contraintes ---
 note top of Projet
-type_projet ∈ {
-technologique,
-artistique,
-social
-}
-
-Si type_projet = technologique :
-type_innovation NOT NULL
-
-Si type_projet = artistique :
-medium_principal NOT NULL
-
-Si type_projet = social :
-region_cible NOT NULL
-
-objectif_financier > 0
-objectif_financier en euros
-end note
-
-note bottom of RoleProjet
-Chaque membre possède un rôle
-dans le contexte d'un projet.
-end note
-
-note bottom of Contribution
-montant > 0
-
-Chaque contribution est
-rattachée à un contributeur.
-
-contrepartie_id est optionnel.
+  **Contraintes sur les propriétés (Fusion d'héritage) :**
+  La collection Projet regroupe l'ensemble des types de projets.
+  Si type_projet = 'technologique' alors type_innovation NOT NULL
+  Si type_projet = 'artistique' alors medium_principal NOT NULL
+  Si type_projet = 'social' alors region_cible NOT NULL
+  {objectif_financier > 0}
 end note
 
 note bottom of Evaluation
-Le contributeur doit avoir
-contribué au projet avant
-de pouvoir l'évaluer.
-
-Un seul avis par
-(contributeur, projet).
-
-note >= 1
-note <= 5
+  **Contraintes d'intégrité :**
+  {note entre 1 et 5}
+  Un contributeur ne peut évaluer un projet
+  que s'il possède au moins une contribution sur celui-ci.
 end note
 
 note bottom of Contrepartie
-type ∈ {
-numerique,
-physique
-}
-
-Si type = numerique :
-
-format NOT NULL
-taille > 0
-taille en Mo
-
-Si type = physique :
-
-poids > 0
-frais >= 0
-
-transporteur_nom NOT NULL
-transporteur_delai >= 0
-end note
-
-note top of Incubateur_partenaire
-budget > 0
-annee_creation > 1800
-end note
-
-note bottom of Contributeur
-pseudo UNIQUE
-
-mail UNIQUE
-NOT NULL
-end note
-
-note bottom of Membre
-(nom, prenom,
-date_naissance)
-est une clé candidate
-end note
-
-note as N1
-Tous les attributs sont
-NOT NULL par défaut.
-
-Les attributs dépendant
-du type constituent les
-seules exceptions.
+  **Contraintes sur les propriétés :**
+  Si type_contrepartie = 'numerique' alors format, taille NOT NULL
+  Si type_contrepartie = 'physique' alors poids, frais, transporteur_nom, transporteur_delai NOT NULL
 end note
 
 @enduml
