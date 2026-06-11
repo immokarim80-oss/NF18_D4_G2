@@ -2,121 +2,103 @@
 skinparam classAttributeIconSize 0
 
 class Projet {
-    +idProjet: String
-    +titre: String
-    +description: String
-    +objectif_financier: Decimal
-    +date_lancement: Date
-    +type_projet: String
-    +type_innovation: String [0..1]
-    +medium_principal: String [0..1]
-    +region_cible: String [0..1]
+    +idProjet: INT {key}
+    +titre: VARCHAR
+    +description: VARCHAR
+    +objectif_financier: DECIMAL
+    +date_lancement: DATE
+    +type_projet: VARCHAR
+    +type_innovation: VARCHAR [0..1]
+    +medium_principal: VARCHAR [0..1]
+    +region_cible: VARCHAR [0..1]
+    +ongs_soutien: VARCHAR[] 
+    +roles: JSONB
+    +contributions: JSONB
+    +evaluations: JSONB
+    +contreparties: JSONB
 }
 
 class RoleProjet {
-    +role: String
+    +idMembre: INT
+    +nom_role: VARCHAR
 }
 
 class Contribution {
-    +montant: Decimal
-    +date: Datetime
+    +pseudoContributeur: VARCHAR
+    +date: TIMESTAMP
+    +montant: DECIMAL
+    +idContrepartie: INT [0..1]
 }
 
 class Evaluation {
-    +description: String
-    +note: Int
-    +date: Date
+    +pseudoContributeur: VARCHAR
+    +description: VARCHAR
+    +note: INT
+    +date: DATE
 }
 
 class Contrepartie {
-    +idContrepartie: String
-    +type_contrepartie: String
-    +format: String [0..1]
-    +taille: Decimal [0..1]
-    +poids: Decimal [0..1]
-    +frais: Decimal [0..1]
-    +transporteur_nom: String [0..1]
-    +transporteur_delai: Int [0..1]
+    +idContrepartie: INT
+    +type_contrepartie: VARCHAR
+    +format: VARCHAR [0..1]
+    +taille: DECIMAL [0..1]
+    +poids: DECIMAL [0..1]
+    +frais: DECIMAL [0..1]
+    +idTransporteur: INT [0..1]
 }
 
 class Membre {
-    +idMembre: String
-    +nom: String
-    +prenom: String
-    +date_naissance: Date
-    +pays: String
+    +idMembre: INT {key}
+    +nom: VARCHAR
+    +prenom: VARCHAR
+    +date_naissance: DATE
+    +pays: VARCHAR
 }
 
 class Contributeur {
-    +pseudo: String
-    +nom: String
-    +date_naissance: Date
-    +mail: String
+    +pseudo: VARCHAR {PK}
+    +nom: VARCHAR
+    +date_naissance: DATE
+    +mail: VARCHAR
 }
 
 class ONG {
-    +numero: String
-    +nom: String
-    +pays: String
+    +numero: VARCHAR {PK}
+    +nom: VARCHAR
+    +pays: VARCHAR
 }
 
 class Incubateur_partenaire {
-    +nom: String
-    +annee_creation: Int
-    +budget: Decimal
+    +nom: VARCHAR {key}
+    +annee_creation: INT
+    +budget: DECIMAL
 }
 
-' --- Compositions : Propriétés de type tableau (Imbrication NoSQL) ---
-Projet *-- "0..*" RoleProjet
+class Transporteur {
+    +idTransporteur: INT {key}
+    +nom: VARCHAR
+    +delai: INT
+}
+
+' --- Compositions : Symbolisent l'intégration en tant que champs JSONB dans Projet ---
+Projet *-- "1..*" RoleProjet
 Projet *-- "0..*" Contribution
 Projet *-- "0..*" Evaluation
 Projet *-- "0..*" Contrepartie
 
-' --- Associations Simples (Liaisons entre collections distinctes) ---
+' --- Associations Traditionnelles SQL restantes (Clés étrangères standards) ---
+Projet "0..*" -- "0..1" Incubateur_partenaire : "est hébergé chez >"
 RoleProjet "0..*" -- "1" Membre : "concerne >"
-Contribution "0..*" -- "1" Contributeur : "est effectuée par >"
-Contribution "0..*" -- "0..1" Contrepartie : "concerne >"
-Evaluation "0..*" -- "1" Contributeur : "est rédigée par >"
+Contribution "0..*" -- "1" Contributeur : "émise par >"
+Evaluation "0..*" -- "1" Contributeur : "rédigée par >"
+Contrepartie "0..*" -- "0..1" Transporteur : "expédiée par >"
 
-Projet "0..*" -- "0..1" Incubateur_partenaire : "est soutenu par >"
-Projet "0..*" -- "0..*" ONG : "est associé à >"
-
-' --- Note Générale : Structuration MongoDB ---
-note as NoteCollections
-  <b>STRUCTURE DE LA BASE DE DONNÉES MONGODB</b>
-  La base de données est composée de <b>5 collections</b> indépendantes :
-  1. <b>Projet</b> (Collection principale)
-  2. <b>Membre</b>
-  3. <b>Contributeur</b>
-  4. <b>ONG</b>
-  5. <b>Incubateur_partenaire</b>
-
-  * Les classes <i>RoleProjet</i>, <i>Contribution</i>, <i>Evaluation</i> et <i>Contrepartie</i>
-    sont des sous-documents imbriqués directement à l'intérieur 
-    de la collection <b>Projet</b>.
-end note
-
-' --- Notes d'intégrité et contraintes ---
 note top of Projet
-  **Contraintes sur les propriétés (Fusion d'héritage) :**
-  La collection Projet regroupe l'ensemble des types de projets.
-  Si type_projet = 'technologique' alors type_innovation NOT NULL
-  Si type_projet = 'artistique' alors medium_principal NOT NULL
-  Si type_projet = 'social' alors region_cible NOT NULL
-  {objectif_financier > 0}
-end note
-
-note bottom of Evaluation
-  **Contraintes d'intégrité :**
-  {note entre 1 et 5}
-  Un contributeur ne peut évaluer un projet
-  que s'il possède au moins une contribution sur celui-ci.
-end note
-
-note bottom of Contrepartie
-  **Contraintes sur les propriétés :**
-  Si type_contrepartie = 'numerique' alors format, taille NOT NULL
-  Si type_contrepartie = 'physique' alors poids, frais, transporteur_nom, transporteur_delai NOT NULL
+  <b>Note NF18 - Semaine 13 (Modèle Hybride)</b>
+  Les classes composites (losanges pleins) sont implémentées 
+  comme des tableaux d'objets au format <b>JSONB</b> dans la table Projet.
+  L'héritage de Projet (Technologique, Artistique, Social) est fusionné (Single Table).
+  L'association historique M-N avec ONG est stockée sous forme de tableau simple textuel (ongs_soutien).
 end note
 
 @enduml
