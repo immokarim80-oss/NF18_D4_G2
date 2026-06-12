@@ -143,9 +143,10 @@ def delete_ma_contribution(pseudo: str):
         cur = conn.cursor()
         select_mes_contributions(pseudo)
         id_projet = input("  idProjet de la contribution à supprimer : ").strip()
+        date = input("  date_contribution : ").strip()
         cur.execute(
-            "DELETE FROM Contribution WHERE pseudoContributeur = %s AND idProjet = %s;",
-            (pseudo, id_projet),
+            "DELETE FROM Contribution WHERE pseudoContributeur = %s AND idProjet = %s AND date_contribution = %s;",
+            (pseudo, id_projet, date),
         )
         if cur.rowcount == 0:
             print("Aucune contribution trouvée avec ces critères.")
