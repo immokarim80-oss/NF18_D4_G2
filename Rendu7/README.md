@@ -67,6 +67,7 @@ Project MongoDB/
 ├── .gitignore
 ├── main.py                 # Point d'entrée et menu principal
 ├── README.md
+├── requirements.txt
 └── db/
     ├── server.py           # Connexion à MongoDB avec PyMongo
     ├── create.py           # Création des collections, validateurs et index
