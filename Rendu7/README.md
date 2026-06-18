@@ -89,14 +89,6 @@ DATABASE_NAME=
 COLLECTION_NAME=
 ```
 
-### Variables utilisées
-
-| Variable | Description | Exemple |
-|---|---|---|
-| `MONGODB_URI` | Adresse de connexion au serveur MongoDB | `mongodb://localhost:27017` |
-| `DATABASE_NAME` | Nom de la base de données | `g2` |
-| `COLLECTION_NAME` | Collection principale configurée dans `server.py` | `Projet` |
-
 Le fichier `.env` ne doit jamais être envoyé au dépôt Git.
 
 Ajoutez-le au `.gitignore` :
