@@ -227,7 +227,7 @@ Ne pas créer les tables dans main.py et ne pas ajouter d’option “Créer les
 
 Prompt 2:
 
-"Fais un README pour mon projet"
+"Fais un README pour mon projet Python"
 
 
 Contribution des membres :
