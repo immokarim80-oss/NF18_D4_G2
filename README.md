@@ -239,6 +239,7 @@ Contribution des membres :
 |   MLD  |   34%   |   34%  |   32%  |
 |   SQL  |   32%   |   38%  |   30%  |
 | Python |   10%   |   38%  |   52%  |
+| NoSQL |   33%   |   33%  |   34%  |
 
 
 # Pourcentage du projet: 100%
