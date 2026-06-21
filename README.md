@@ -241,5 +241,5 @@ Contribution des membres :
 | Python |   10%   |   38%  |   52%  |
 
 
-# Pourcentage du projet: 60%
+# Pourcentage du projet: 100%
 
