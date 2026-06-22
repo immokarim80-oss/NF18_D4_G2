@@ -234,11 +234,11 @@ Contribution des membres :
 
 | rendu  | Ibrahim | Karim  | Vivian |
 | ------ | ------  | -----  | -----  |
-| README |   94%   |    4%  |    2%  |
+| README |   80%   |    10%  |    10%  |
 |   UML  |    2%   |   50%  |   48%  |
 |   MLD  |   34%   |   34%  |   32%  |
 |   SQL  |   32%   |   38%  |   30%  |
-| Python |   10%   |   38%  |   52%  |
+| Python |   16%   |   35%  |   49%  |
 | NoSQL |   33%   |   33%  |   34%  |
 
 
