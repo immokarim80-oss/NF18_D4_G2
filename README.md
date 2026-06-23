@@ -238,7 +238,7 @@ Contribution des membres :
 |   UML  |    2%   |   50%  |   48%  |
 |   MLD  |   34%   |   34%  |   32%  |
 |   SQL  |   32%   |   38%  |   30%  |
-| Python |   16%   |   35%  |   49%  |
+| Python |   20%   |   33%  |   47%  |
 | NoSQL |   33%   |   33%  |   34%  |
 
 
